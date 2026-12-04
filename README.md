@@ -83,3 +83,10 @@ See [`examples/`](examples/) for a real 132-shot storyboard spec and prompt libr
 
 
 
+
+---
+
+## 🏆 推荐栏目：实战技能效率排行 Top 10
+
+两轮真实 AI 纪录片生产（48 镜 + 132 镜）复盘出的技能排行，含每条的量化证据与源头仓库链接：**[docs/技能排行推荐.md](docs/技能排行推荐.md)**
+

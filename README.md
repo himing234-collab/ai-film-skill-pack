@@ -4,6 +4,8 @@
 
 [中文](#中文) | [English](#english)
 
+[致谢](ACKNOWLEDGMENTS.md) · 方法源自 OiiOii 社区公开资料，所有引用的开源知识见 [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)
+
 ---
 
 ## 中文
@@ -17,7 +19,13 @@
 把"电影感"翻译成 AI 视频提示词里的可执行约束。每张卡含 R/I/A/E/B 骨架 + 「AI 视频写法」段 + 失败模式编号：
 
 | 卡片 | 产出 | 落到提示词的标注 |
-|---|---|---|
+|[致谢](ACKNOWLEDGMENTS.md) · 方法源自 OiiOii 社区公开资料，所有引用的开源知识见 [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)
+
+---|[致谢](ACKNOWLEDGMENTS.md) · 方法源自 OiiOii 社区公开资料，所有引用的开源知识见 [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)
+
+---|[致谢](ACKNOWLEDGMENTS.md) · 方法源自 OiiOii 社区公开资料，所有引用的开源知识见 [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)
+
+---|
 | film-color-script | 情绪节拍→色相/明度/饱和映射、色彩关键帧、调色板锁 | `[COLOR]` |
 | film-lens-language | 焦段/景深/焦点转移/机位高度逐镜表 | `[LENS]` |
 | film-staging-blocking | 构图法则/站位/前中后景/轴线 | `[STAGING]` |
@@ -55,6 +63,8 @@ cp -r skills/oiioii/*        ~/.agents/skills/
 - `skills/film-language/`、`examples/`：**MIT**
 - `skills/oiioii/`：**CC-BY-4.0**（方法论蒸馏自公开资料，需署名，详见 [docs/SOURCE-AND-LICENSING.md](docs/SOURCE-AND-LICENSING.md)）
 
+[致谢](ACKNOWLEDGMENTS.md) · 方法源自 OiiOii 社区公开资料，所有引用的开源知识见 [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)
+
 ---
 
 ## English
@@ -67,5 +77,6 @@ Two installable skill packs distilled from two real AI documentary productions (
 Install: copy the folders into `~/.agents/skills/` (Claude) or `~/.codex/skills/` (Codex). Layer them: production stack first, then film-language cards to write the per-shot spec, then oiioii for crew QC. Key finding: skills provide *fidelity and consistency* (organization/QC), not magic "cinematic look" — the wall after process is model capability and taste.
 
 See [`examples/`](examples/) for a real 132-shot storyboard spec and prompt library.
+
 
 

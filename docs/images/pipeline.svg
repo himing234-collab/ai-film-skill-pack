@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300">
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#8b949e"/></marker></defs>
+  <style>
+    .box{fill:#161b22;stroke:#30363d;rx:10}
+    .t{fill:#e6edf3;font:600 16px 'Noto Sans SC','Microsoft YaHei',sans-serif;text-anchor:middle}
+    .s{fill:#8b949e;font:12px 'Noto Sans SC','Microsoft YaHei',sans-serif;text-anchor:middle}
+    .tag{fill:#58a6ff;font:600 12px monospace;text-anchor:middle}
+  </style>
+  <rect class="box" x="20"  y="60" width="180" height="90" rx="10"/><text class="t" x="110" y="100">① 策划与名录</text><text class="s" x="110" y="125">主题 / 镜数 / 画幅拍板</text>
+  <rect class="box" x="240" y="60" width="180" height="90" rx="10"/><text class="t" x="330" y="100">② 分镜规范</text><text class="s" x="330" y="118">每镜四行约束 + 六段式运镜</text><text class="tag" x="330" y="138">[LENS][STAGING][LIGHT][COLOR]</text>
+  <rect class="box" x="460" y="60" width="180" height="90" rx="10"/><text class="t" x="550" y="100">③ 首帧 → 视频</text><text class="s" x="550" y="125">图生视频 · 首帧为身份锚</text>
+  <rect class="box" x="680" y="60" width="180" height="90" rx="10"/><text class="t" x="770" y="100">④ 审片与包装</text><text class="s" x="770" y="125">联系表抽帧 / 版本预算</text>
+  <line x1="200" y1="105" x2="238" y2="105" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="420" y1="105" x2="458" y2="105" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="640" y1="105" x2="678" y2="105" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+  <rect class="box" x="240" y="190" width="180" height="70" rx="10"/><text class="t" x="330" y="220">七角色质检</text><text class="s" x="330" y="242">艺术总监 / 剪辑师 / 声音…</text>
+  <rect class="box" x="460" y="190" width="180" height="70" rx="10"/><text class="t" x="550" y="220">版本预算</text><text class="s" x="550" y="242">首帧 ≤3 版 · 视频 ≤2 版</text>
+  <line x1="550" y1="152" x2="550" y2="188" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="458" y1="225" x2="438" y2="225" stroke="#8b949e" stroke-width="2" marker-end="url(#a)" transform="scale(-1,1) translate(-896,0)"/>
+</svg>

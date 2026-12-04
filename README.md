@@ -2,7 +2,7 @@
 
 > 由两轮实战 AI 纪录片项目（《地球online》48 镜 4K 成片、《地球online 2 · 山河与人》132 镜）蒸馏出的 Codex/Claude Skill 包。
 
-[中文](#中文) | [English](#english)
+[中文](#中文) | [English](#english) | [📖 图文使用指南](docs/使用指南.md)
 
 [致谢](ACKNOWLEDGMENTS.md) · 方法源自 OiiOii 社区公开资料，所有引用的开源知识见 [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)
 
@@ -56,7 +56,7 @@ cp -r skills/oiioii/*        ~/.agents/skills/
 2. **导演语言层**写分镜规范：用 5 张卡产出每镜 `[LENS][STAGING][LIGHT][COLOR]` 四行 + 密封运镜六段式提示词（见 `examples/earth-online-2_STORYBOARD_SPEC.md`，132 镜实战规范，merge 校验 0 问题）
 3. **组织质控层**用 oiioii 分工质检：七角色各挂对应卡，终审走 human-final-review
 
-完整实战样例（提示词模板、审片清单、混音命令行）见 [`examples/`](examples/)。
+完整实战样例（提示词模板、审片清单、混音命令行）见 [`examples/`](examples/)；手把手图文教程见 [`docs/使用指南.md`](docs/使用指南.md)。
 
 ### 许可
 
@@ -76,7 +76,8 @@ Two installable skill packs distilled from two real AI documentary productions (
 
 Install: copy the folders into `~/.agents/skills/` (Claude) or `~/.codex/skills/` (Codex). Layer them: production stack first, then film-language cards to write the per-shot spec, then oiioii for crew QC. Key finding: skills provide *fidelity and consistency* (organization/QC), not magic "cinematic look" — the wall after process is model capability and taste.
 
-See [`examples/`](examples/) for a real 132-shot storyboard spec and prompt library.
+See [`examples/`](examples/) for a real 132-shot storyboard spec and prompt library. Illustrated Chinese guide: [docs/使用指南.md](docs/使用指南.md).
+
 
 
 

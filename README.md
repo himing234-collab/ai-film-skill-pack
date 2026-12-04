@@ -32,6 +32,7 @@
 
 - 验证：触发盲测 33/33；有 skill 输出评测 24/24 vs 无 skill 基线 3/5
 - 定位：**skill 是"剧组组织与质控层"，不是"电影感生成器"**——它保证口径统一与忠实执行；电影感来自上面的电影语言卡 + 模型能力
+- 方法源自 OiiOii 社区公开资料，版权归原作者；本仓库为其结构性蒸馏与重写（CC-BY-4.0，署名要求见 LICENSE-CCBY.md）。
 
 ### 安装
 
@@ -61,8 +62,10 @@ cp -r skills/oiioii/*        ~/.agents/skills/
 Two installable skill packs distilled from two real AI documentary productions (48-shot and 132-shot, Muse Image/Video, ~30 min of finished film).
 
 - **`skills/film-language/`** (MIT): 5 "film language cards" that translate cinematic craft into per-shot prompt constraints — `[COLOR] [LENS][STAGING][LIGHT]` lines + sealed six-part camera-move prompts. Battle-tested: 92–94% first-frame acceptance across a 132-shot production.
-- **`skills/oiioii/`** (CC-BY-4.0): a multi-agent "film crew" workflow — 7 roles (art director / writer / character / scene / animator / editor / sound), 5-phase pipeline, per-shot version budgets (≤3 frames, ≤2 videos), and a final-review gate. Blind-trigger test 33/33; with-skill output fidelity 24/24 vs 3/5 baseline.
+- **`skills/oiioii/`** (CC-BY-4.0): a multi-agent "film crew" workflow — 7 roles (art director / writer / character / scene / animator / editor / sound), 5-phase pipeline, per-shot version budgets (≤3 frames, ≤2 videos), and a final-review gate. Blind-trigger test 33/33; with-skill output fidelity 24/24 vs 3/5 baseline. The methodology originates from publicly available OiiOii community materials — credit belongs to the original authors; this repo is a structural distillation (CC-BY-4.0, see LICENSE-CCBY.md).
 
 Install: copy the folders into `~/.agents/skills/` (Claude) or `~/.codex/skills/` (Codex). Layer them: production stack first, then film-language cards to write the per-shot spec, then oiioii for crew QC. Key finding: skills provide *fidelity and consistency* (organization/QC), not magic "cinematic look" — the wall after process is model capability and taste.
 
 See [`examples/`](examples/) for a real 132-shot storyboard spec and prompt library.
+
+

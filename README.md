@@ -2,7 +2,7 @@
 
 > 由两轮实战 AI 纪录片项目（《地球online》48 镜 4K 成片、《地球online 2 · 山河与人》132 镜）蒸馏出的 Codex/Claude Skill 包。
 
-[中文](#中文) | [English](#english) | [📖 图文使用指南](docs/使用指南.md)
+[中文](#中文) | [English](#english) | [📖 图文使用指南](docs/使用指南.md) · [📦 安装教程](docs/安装教程.md) · [💬 触发话术](docs/触发话术.md)
 
 [致谢](ACKNOWLEDGMENTS.md) · 方法源自 OiiOii 社区公开资料，所有引用的开源知识见 [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)
 
@@ -77,6 +77,7 @@ Two installable skill packs distilled from two real AI documentary productions (
 Install: copy the folders into `~/.agents/skills/` (Claude) or `~/.codex/skills/` (Codex). Layer them: production stack first, then film-language cards to write the per-shot spec, then oiioii for crew QC. Key finding: skills provide *fidelity and consistency* (organization/QC), not magic "cinematic look" — the wall after process is model capability and taste.
 
 See [`examples/`](examples/) for a real 132-shot storyboard spec and prompt library. Illustrated Chinese guide: [docs/使用指南.md](docs/使用指南.md).
+
 
 
 

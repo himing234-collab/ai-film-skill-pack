@@ -2,7 +2,7 @@
 
 > 由两轮实战 AI 纪录片项目（《地球online》48 镜 4K 成片、《地球online 2 · 山河与人》132 镜）蒸馏出的 Codex/Claude Skill 包。
 
-[中文](#中文) | [English](#english) | [📖 图文使用指南](docs/使用指南.md) · [📦 安装教程](docs/安装教程.md) · [💬 触发话术](docs/触发话术.md)
+[中文](#中文) | [English](#english) | [📖 使用指南](docs/使用指南.md) · [📦 安装教程](docs/安装教程.md) · [💬 触发话术](docs/触发话术.md) · [🎞️ 电影语言卡介绍](docs/电影语言卡介绍.md) · [🎬 OiiOii 介绍](docs/OiiOii工作流介绍.md)
 
 [致谢](ACKNOWLEDGMENTS.md) · 方法源自 OiiOii 社区公开资料，所有引用的开源知识见 [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md)
 
@@ -14,7 +14,7 @@
 
 两组可直接安装到 `~/.agents/skills/`（或 `~/.codex/skills/`）的技能包：
 
-**1. `skills/film-language/` — 电影语言卡（5 张，自创，MIT）**
+**1. `skills/film-language/` — 电影语言卡（5 张，自创，MIT）** — [📄 详细介绍](docs/电影语言卡介绍.md)
 
 把"电影感"翻译成 AI 视频提示词里的可执行约束。每张卡含 R/I/A/E/B 骨架 + 「AI 视频写法」段 + 失败模式编号：
 
@@ -34,7 +34,7 @@
 
 **实战数据**（3 镜真实生成验证，Muse Image/Video）：首帧 v1 命中率 92%，STAGING 措辞修正后一次 94%；12 维拉片复评从 4.4 → 2.5 分。
 
-**2. `skills/oiioii/` — OiiOii 多智能体动画工作流（6 入口）**
+**2. `skills/oiioii/` — OiiOii 多智能体动画工作流（6 入口）** — [📄 详细介绍](docs/OiiOii工作流介绍.md)
 
 把"剧组"装进 AI 会话：七角色（艺术总监/编剧/角色设计师/场景设计师/动画师/剪辑师/声音工程师）+ 五步流程 + 每镜版本预算（首帧 ≤3 版、视频 ≤2 版）+ 终审质量门。
 
@@ -77,6 +77,7 @@ Two installable skill packs distilled from two real AI documentary productions (
 Install: copy the folders into `~/.agents/skills/` (Claude) or `~/.codex/skills/` (Codex). Layer them: production stack first, then film-language cards to write the per-shot spec, then oiioii for crew QC. Key finding: skills provide *fidelity and consistency* (organization/QC), not magic "cinematic look" — the wall after process is model capability and taste.
 
 See [`examples/`](examples/) for a real 132-shot storyboard spec and prompt library. Illustrated Chinese guide: [docs/使用指南.md](docs/使用指南.md).
+
 
 
 

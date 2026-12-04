@@ -1,0 +1,12 @@
+{
+  "name": "ai-film-skill-pack",
+  "version": "1.0.0",
+  "description": "Film-language prompt cards + OiiOii multi-agent crew workflow, distilled from two real AI documentary productions",
+  "skills": {
+    "film-language": ["film-color-script", "film-lens-language", "film-staging-blocking", "film-lighting-design", "film-rhythm-sound"],
+    "oiioii": ["oiioii-animation-studio", "oiioii-production-pipeline", "oiioii-crew-vs-single-shot", "oiioii-character-asset-lock", "oiioii-storyboard-production", "oiioii-human-final-review"]
+  },
+  "install": "copy skill folders into ~/.agents/skills (Claude) or ~/.codex/skills (Codex)",
+  "license": {"film-language": "MIT", "oiioii": "CC-BY-4.0", "examples": "MIT"},
+  "provenance": {"battle_tested": "48-shot + 132-shot AI documentaries, Muse Image/Video, 2026-12", "eval": "trigger blind-test 33/33; with-skill fidelity 24/24 vs 3/5 baseline; first-frame acceptance 92-94%"}
+}

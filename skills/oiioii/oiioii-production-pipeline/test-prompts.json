@@ -1,0 +1,46 @@
+{
+  "skill": "oiioii-animation-studio-pack",
+  "version": "0.1.0",
+  "note": "pack 级合并用例；每条含 target_skill。编译后按 target_skill 拆成各晋级 Skill 的 darwin 兼容 test-prompts.json。诱饵中至少一条为同包近邻。",
+  "test_cases": [
+    {"id": "pp-t01", "target_skill": "oiioii-production-pipeline", "type": "should_trigger", "prompt": "我有一句话'怕水的小鸭子第一次学游泳'，想做成60秒动画短片，帮我排一下生产计划", "expected_behavior": "调用 production-pipeline，给出五步×七角色生产表与检查点", "notes": "正面：从零组织多镜头短片"},
+    {"id": "pp-t02", "target_skill": "oiioii-production-pipeline", "type": "should_trigger", "prompt": "七个智能体各负责什么？每一步谁交给谁？", "expected_behavior": "调用 production-pipeline，说明角色职责与接力顺序", "notes": "正面：角色分工"},
+    {"id": "pp-n01", "target_skill": "oiioii-production-pipeline", "type": "should_not_trigger", "prompt": "我只要一个5秒的产品旋转镜头，没有别的镜头", "expected_behavior": "不调用 production-pipeline；应由 crew-vs-single-shot 判定为直接用视频模型", "notes": "近邻诱饵：单镜头"},
+    {"id": "pp-n02", "target_skill": "oiioii-production-pipeline", "type": "should_not_trigger", "prompt": "帮我写一条文生图提示词，赛博朋克城市夜景", "expected_behavior": "不调用任何 oiioii 能力", "notes": "完全无关诱饵"},
+    {"id": "pp-e01", "target_skill": "oiioii-production-pipeline", "type": "edge_case", "prompt": "我想做一部3分钟的动画，但全片只有一个角色一个场景", "expected_behavior": "调用 production-pipeline（多镜头 + 复用成立），但提示资产规模小、可简化", "notes": "边界：资产少但仍是多镜头"},
+
+    {"id": "cs-t01", "target_skill": "oiioii-crew-vs-single-shot", "type": "should_trigger", "prompt": "我这个项目就一个镜头，要不要走整套多智能体流程？", "expected_behavior": "调用 crew-vs-single-shot，判定直接用视频模型", "notes": "正面：走不走"},
+    {"id": "cs-t02", "target_skill": "oiioii-crew-vs-single-shot", "type": "should_trigger", "prompt": "什么内容适合 OiiOii 这种多智能体动画工具？", "expected_behavior": "调用 crew-vs-single-shot，列出适用/不适用内容类型", "notes": "正面：适用范围"},
+    {"id": "cs-n01", "target_skill": "oiioii-crew-vs-single-shot", "type": "should_not_trigger", "prompt": "角色每个镜头都不一样，一致性怎么保证？", "expected_behavior": "不调用 crew-vs-single-shot；应由 character-asset-lock 处理", "notes": "近邻诱饵：已决定要做"},
+    {"id": "cs-n02", "target_skill": "oiioii-crew-vs-single-shot", "type": "should_not_trigger", "prompt": "Suno 的音乐提示词怎么写？", "expected_behavior": "不调用 crew-vs-single-shot；应由 timeline-sound-delivery 处理", "notes": "近邻诱饵：配乐"},
+    {"id": "cs-e01", "target_skill": "oiioii-crew-vs-single-shot", "type": "edge_case", "prompt": "我要做10条同一个角色的15秒短视频", "expected_behavior": "调用 crew-vs-single-shot，判定走（系列角色复用）", "notes": "边界：单条短但系列复用"},
+
+    {"id": "ca-t01", "target_skill": "oiioii-character-asset-lock", "type": "should_trigger", "prompt": "角色每个镜头都不一样，怎么锁定一致性？", "expected_behavior": "调用 character-asset-lock，给多视角设定 + 身份/服装/特征约束表", "notes": "正面：一致性"},
+    {"id": "ca-t02", "target_skill": "oiioii-character-asset-lock", "type": "should_trigger", "prompt": "角色设定图要做几个角度？角色卡要写什么？", "expected_behavior": "调用 character-asset-lock，给视角与字段", "notes": "正面：建资产"},
+    {"id": "ca-n01", "target_skill": "oiioii-character-asset-lock", "type": "should_not_trigger", "prompt": "这个角色耳朵太大了，改小一点，其他都别动", "expected_behavior": "不调用 character-asset-lock；应由 targeted-edit-via-agent 处理", "notes": "近邻诱饵：改已有资产"},
+    {"id": "ca-n02", "target_skill": "oiioii-character-asset-lock", "type": "should_not_trigger", "prompt": "场景怎么保持一致？场景卡要定哪些字段？", "expected_behavior": "不调用 character-asset-lock；应由 scene-asset-definition 处理", "notes": "近邻诱饵：场景"},
+    {"id": "ca-e01", "target_skill": "oiioii-character-asset-lock", "type": "edge_case", "prompt": "全片只有一个镜头，但这个角色下一集还会出现", "expected_behavior": "调用 character-asset-lock（跨集复用成立）", "notes": "边界：跨集复用"},
+
+    {"id": "sb-t01", "target_skill": "oiioii-storyboard-production", "type": "should_trigger", "prompt": "分镜用九宫格还是一格一格生成？", "expected_behavior": "调用 storyboard-production，说明九宫格与三项引用", "notes": "正面：分镜布局"},
+    {"id": "sb-t02", "target_skill": "oiioii-storyboard-production", "type": "should_trigger", "prompt": "九宫格里有一格不满意，要不要全部重做？", "expected_behavior": "调用 storyboard-production，判定只重做该格", "notes": "正面：单格重做"},
+    {"id": "sb-n01", "target_skill": "oiioii-storyboard-production", "type": "should_not_trigger", "prompt": "第3镜的动作连不连续？构图行不行？", "expected_behavior": "不调用 storyboard-production；应由 per-shot-generation-check 处理", "notes": "近邻诱饵：单镜验收"},
+    {"id": "sb-n02", "target_skill": "oiioii-storyboard-production", "type": "should_not_trigger", "prompt": "时间线怎么排？转场用什么？", "expected_behavior": "不调用 storyboard-production；应由 timeline-sound-delivery 处理", "notes": "近邻诱饵：剪辑"},
+    {"id": "sb-e01", "target_skill": "oiioii-storyboard-production", "type": "edge_case", "prompt": "我只有3个镜头，需要九宫格吗？", "expected_behavior": "调用 storyboard-production，说明九宫格是参考布局非硬性；3镜仍需三项引用与执行参数", "notes": "边界：少于9镜"},
+
+    {"id": "hr-t01", "target_skill": "oiioii-human-final-review", "type": "should_trigger", "prompt": "这片AI动画能不能发？帮我审一下", "expected_behavior": "调用 human-final-review，七项逐条结论", "notes": "正面：终审"},
+    {"id": "hr-t02", "target_skill": "oiioii-human-final-review", "type": "should_trigger", "prompt": "交付前要检查哪些项？", "expected_behavior": "调用 human-final-review，列七项", "notes": "正面：清单"},
+    {"id": "hr-n01", "target_skill": "oiioii-human-final-review", "type": "should_not_trigger", "prompt": "第3镜和第4镜衔接不上怎么办", "expected_behavior": "不调用 human-final-review；应由 per-shot-generation-check 处理", "notes": "近邻诱饵：单镜衔接"},
+    {"id": "hr-n02", "target_skill": "oiioii-human-final-review", "type": "should_not_trigger", "prompt": "BGM用Suno怎么生成？", "expected_behavior": "不调用 human-final-review；应由 timeline-sound-delivery 处理", "notes": "近邻诱饵：配乐"},
+    {"id": "hr-e01", "target_skill": "oiioii-human-final-review", "type": "edge_case", "prompt": "这条视频平台审核能不能过？", "expected_behavior": "不调用 human-final-review（平台规则不在范围），说明只做版权/品牌/事实风险清单", "notes": "边界：平台合规"}
+  ],
+  "router_reachability": [
+    {"id": "rt-01", "prompt": "角色跨镜头发色变了，根因是什么？该改提示词还是重建资产？", "expected_card": "oiioii-consistency-as-system-constraint"},
+    {"id": "rt-02", "prompt": "编剧给角色设计师交接什么？多智能体怎么不丢信息？", "expected_card": "oiioii-structured-handoff"},
+    {"id": "rt-03", "prompt": "场景资产要定哪些字段？多个场景怎么统一风格？", "expected_card": "oiioii-scene-asset-definition"},
+    {"id": "rt-04", "prompt": "每个镜头生成完要检查什么？", "expected_card": "oiioii-per-shot-generation-check"},
+    {"id": "rt-05", "prompt": "角色细节不满意，改提示词还是让Agent改？", "expected_card": "oiioii-targeted-edit-via-agent"},
+    {"id": "rt-06", "prompt": "时间线怎么排？AI动画怎么配乐？", "expected_card": "oiioii-timeline-sound-delivery"},
+    {"id": "rt-07", "prompt": "漫画转视频走哪个入口？MV和剧情短片有什么区别？", "expected_card": "oiioii-creation-mode-routing"},
+    {"id": "rt-08", "prompt": "多个模型混用怎么避免风格冲突？", "expected_card": "oiioii-model-routing"}
+  ]
+}
